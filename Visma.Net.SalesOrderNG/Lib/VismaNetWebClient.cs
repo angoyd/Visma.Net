@@ -97,14 +97,7 @@ namespace Visma.Net.SalesOrderNG.Lib
             {
                 if (_authorization.VismaConnectClientId != null) // new auth via Visma Connect
                 {
-                    // Check for token expired ( 5 minutes grace )
-                    if (_authorization.VismaConnectToken == null || _authorization.VismaConnectTokenExpire.AddMinutes(-5) > DateTimeOffset.UtcNow)
-                    {
-                        var vToken = VismaNetApiHelper.GetTokenFromVismaConnect(_authorization.VismaConnectClientId, _authorization.VismaConnectClientSecret, _authorization.VismaConnectTenantId, _authorization.VismaConnectScopes).Result;
-                        _authorization.VismaConnectToken = vToken.access_token;
-                        _authorization.VismaConnectTokenExpire = vToken.expires_on;
-                    }
-                    message.Headers.Authorization = new AuthenticationHeaderValue("Bearer", _authorization.VismaConnectToken);
+                    message.Headers.Authorization = new AuthenticationHeaderValue("Bearer", _authorization.GetVismaConnectToken());
                 }
                 else
                 {

@@ -11,6 +11,10 @@ Contact me on ole@on-it.no with details about your project and let's see if we'r
 
 ## Changelog
 
+### v4.4.8
+  * Visma Connect token is now reused until 5 minutes before it expires (the expiry check was inverted, so every request fetched a new token). Concurrent requests on one client share a single token refresh.
+  * `SalesOrderV3`: the authorization is no longer a static field shared by all `VismaNet` instances (clients created concurrently for different tenants could get each other's credentials).
+
 ### v4.4.6
   * `CustomerCreditNote`: `applications` (same as `CustomerInvoice`, requires `expandApplications=true`).
 
